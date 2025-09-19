@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Add Product Movement</h1>
+<form method="POST">
+    <div class="mb-3">
+        <label for="movement_id" class="form-label">Movement ID</label>
+        <input type="text" class="form-control" id="movement_id" name="movement_id" required>
+    </div>
+    <div class="mb-3">
+        <label for="product_id" class="form-label">Product</label>
+        <select class="form-select" id="product_id" name="product_id" required>
+            <option value="">Select a product</option>
+            {% for product in products %}
+            <option value="{{ product.product_id }}">{{ product.name }} ({{ product.product_id }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="from_location" class="form-label">From Location</label>
+        <select class="form-select" id="from_location" name="from_location">
+            <option value="">Select a location (optional)</option>
+            {% for location in locations %}
+            <option value="{{ location.location_id }}">{{ location.name }} ({{ location.location_id }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="to_location" class="form-label">To Location</label>
+        <select class="form-select" id="to_location" name="to_location">
+            <option value="">Select a location (optional)</option>
+            {% for location in locations %}
+            <option value="{{ location.location_id }}">{{ location.name }} ({{ location.location_id }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="qty" class="form-label">Quantity</label>
+        <input type="number" class="form-control" id="qty" name="qty" min="1" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Add Movement</button>
+    <a href="{{ url_for('list_movements') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

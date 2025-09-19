@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Edit Product</h1>
+<form method="POST">
+    <div class="mb-3">
+        <label for="product_id" class="form-label">Product ID</label>
+        <input type="text" class="form-control" id="product_id" name="product_id" value="{{ product.product_id }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" name="name" value="{{ product.name }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" name="description" rows="3">{{ product.description }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Update Product</button>
+    <a href="{{ url_for('list_products') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

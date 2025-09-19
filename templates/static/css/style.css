@@ -1,0 +1,28 @@
+.jumbotron {
+    padding: 2rem 2rem;
+    margin-bottom: 2rem;
+    background-color: #e9ecef;
+    border-radius: 0.5rem;
+}
+
+.card {
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.btn {
+    border-radius: 20px;
+    padding: 0.5rem 1.5rem;
+}
+
+.table th {
+    background-color: #f8f9fa;
+}
+
+.alert {
+    border-radius: 10px;
+}

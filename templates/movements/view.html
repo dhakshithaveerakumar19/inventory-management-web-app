@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Movement Details</h1>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Movement {{ movement.movement_id }}</h5>
+        <p class="card-text"><strong>Timestamp:</strong> {{ movement.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+        <p class="card-text"><strong>Product:</strong> {{ movement.product.name }} ({{ movement.product_id }})</p>
+        <p class="card-text"><strong>From Location:</strong> {{ movement.from_location_rel.name if movement.from_location else '-' }}</p>
+        <p class="card-text"><strong>To Location:</strong> {{ movement.to_location_rel.name if movement.to_location else '-' }}</p>
+        <p class="card-text"><strong>Quantity:</strong> {{ movement.qty }}</p>
+    </div>
+</div>
+<a href="{{ url_for('list_movements') }}" class="btn btn-secondary mt-3">Back to Movements</a>
+{% endblock %}

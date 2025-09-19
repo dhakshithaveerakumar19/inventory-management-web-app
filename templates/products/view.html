@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Product Details</h1>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">{{ product.name }}</h5>
+        <p class="card-text"><strong>Product ID:</strong> {{ product.product_id }}</p>
+        <p class="card-text"><strong>Description:</strong> {{ product.description }}</p>
+    </div>
+</div>
+<a href="{{ url_for('list_products') }}" class="btn btn-secondary mt-3">Back to Products</a>
+{% endblock %}
